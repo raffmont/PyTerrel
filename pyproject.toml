@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyterrel"
-version = "0.4.0"
+version = "1.0.0"
 description = "Clean-room Python 3 terrain elevation preprocessor with TERREL-style compatibility"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,8 +12,14 @@ license = {file = "LICENSE"}
 authors = [{name = "Raffaele Montella / contributors"}]
 keywords = ["terrain", "CALPUFF", "SRTM", "NetCDF", "CF", "DEM"]
 classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
   "Topic :: Scientific/Engineering :: Atmospheric Science",
   "Topic :: Scientific/Engineering :: GIS"
 ]
@@ -24,7 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 netcdf = ["xarray>=2023.1", "netCDF4>=1.6"]
-dev = ["pytest>=7", "ruff>=0.4"]
+dev = ["pytest>=7", "ruff>=0.4", "build>=1.0", "twine>=4.0"]
 
 [project.scripts]
 pyterrel = "pyterrel.cli:main"
@@ -32,6 +38,21 @@ pyterrel = "pyterrel.cli:main"
 [tool.setuptools.packages.find]
 include = ["pyterrel*"]
 
+[tool.setuptools.package-data]
+pyterrel = ["py.typed"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["pyterrel"]
+branch = true

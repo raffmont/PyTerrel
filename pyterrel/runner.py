@@ -15,6 +15,8 @@ from .dem import load_points, rasterize
 from .io_legacy import write_dat, write_grd, write_lst, write_save, write_xy
 # Import optional NetCDF writer.
 from .netcdf import write_netcdf
+# Import validation so production runs fail before writing partial outputs.
+from .validation import raise_for_errors, validate_config
 
 
 # Run the complete PyTerrel terrain preprocessing workflow.
@@ -25,6 +27,8 @@ def run(
 ) -> dict[str, Path]:
     # Read either a legacy TERREL control file or a JSON configuration file.
     cfg = read_control_file(control_file)
+    # Validate the normalized configuration before creating any output files.
+    raise_for_errors(validate_config(cfg, strict=strict))
     # Build the modelling grid from the normalized configuration.
     grid = build_grid(cfg)
     # Accumulate warnings and informational messages for the list file.

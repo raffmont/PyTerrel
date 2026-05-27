@@ -28,6 +28,12 @@ Every packaged deliverable must include:
 - `docs/netcdf_cf.md`
 - `docs/architecture.md`
 - `docs/validation.md`
+- `docs/production-readiness.md`
+- `docs/release_checklist.md`
+- `.github/workflows/ci.yml`
+- `SECURITY.md`
+- `CONTRIBUTING.md`
+- `CHANGELOG.md`
 - `tests/`
 
 ## 3. Code style and pedagogy
@@ -52,12 +58,16 @@ Every packaged deliverable must include:
 Before delivering a new archive, run:
 
 ```bash
-python -m compileall pyterrel tests
+python -m compileall pyterrel tests scripts
 pytest -q
 ruff check .
+pyterrel --validate examples/minimal.json
+pyterrel examples/minimal.json
+pyterrel examples/minimal_latlon.json
+pyterrel examples/minimal.inp
 ```
 
-If `ruff` cannot be installed because the environment has no package-index access, document that limitation in the delivery note and still run `compileall` and `pytest`.
+If `ruff` cannot be installed because the environment has no package-index access, document that limitation in the delivery note and still run `compileall`, `pytest`, validation, and smoke examples.
 
 ## 6. Documentation gates
 
@@ -91,3 +101,12 @@ Each delivery response should state:
 - tests and checks run;
 - checks not run and why;
 - known limitations.
+
+
+## 10. Production readiness rules
+
+1. Keep `pyterrel --validate` working for every supported configuration format.
+2. Do not write output files until configuration validation has passed.
+3. New unsupported legacy behavior must fail with a clear exception or warning; never silently approximate without documentation.
+4. Maintain deterministic outputs so production pipelines can compare files byte-for-byte when inputs are unchanged.
+5. Update `CHANGELOG.md` and `docs/release_checklist.md` for every release candidate.

@@ -4,6 +4,17 @@ PyTerrel is a clean-room Python 3 terrain-elevation preprocessor inspired by the
 
 The repository contains only newly written Python, documentation, tests, and examples. It does **not** contain Fortran source, translated Fortran blocks, copied comments, or bundled proprietary terrain data from any historical TERREL distribution.
 
+## Production status
+
+PyTerrel 1.0.0 is packaged as a production-ready clean-room implementation for the currently implemented workflow: legacy/JSON configuration, deterministic gridded terrain outputs, optional NetCDF CF output, SRTM HGT input, generic terrain points, and documented validation. Historical terrain formats not yet implemented fail explicitly instead of producing silent approximate results.
+
+Use pre-flight validation in automated pipelines:
+
+```bash
+pyterrel --validate examples/minimal.json
+pyterrel --validate --strict examples/minimal.json
+```
+
 ## Features
 
 - Reads legacy TERREL/CALPUFF-style control files using `! KEY = VALUE !` and `* KEY = VALUE *` records.
@@ -64,6 +75,15 @@ Example grid section:
 
 PyTerrel projects the geographic lower-left origin into the configured CRS and then creates the kilometre grid used by legacy output files.
 
+## Production checks
+
+```bash
+pyterrel --validate examples/minimal.json
+pyterrel examples/minimal.json
+pyterrel examples/minimal_latlon.json
+pyterrel examples/minimal.inp
+```
+
 ## Development checks
 
 ```bash
@@ -84,6 +104,8 @@ The test suite includes both legacy and JSON examples. The optional `ruff` depen
 - [`docs/netcdf_cf.md`](docs/netcdf_cf.md): optional NetCDF CF output.
 - [`docs/architecture.md`](docs/architecture.md): module map and extension points.
 - [`docs/validation.md`](docs/validation.md): tests and quality checks.
+- [`docs/production-readiness.md`](docs/production-readiness.md): operational checks and release gates.
+- [`docs/release_checklist.md`](docs/release_checklist.md): step-by-step release checklist.
 - [`docs/migration_notes.md`](docs/migration_notes.md): clean-room migration policy and staged roadmap.
 
 ## License and clean-room status
