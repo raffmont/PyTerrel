@@ -1,0 +1,31 @@
+{
+  "description": "Minimal PyTerrel JSON configuration using a geographic longitude/latitude grid origin.",
+  "values": {
+    "ntdf": 0,
+    "lcfiles": true,
+    "lxy": false,
+    "terdef": 0.0
+  },
+  "projection": {
+    "pmap": "UTM",
+    "iutmzn": 33,
+    "utmhem": "N",
+    "datum": "WGS-84"
+  },
+  "grid": {
+    "origin": {
+      "longitude": 14.25,
+      "latitude": 40.85
+    },
+    "dgridkm": 1.0,
+    "nx": 5,
+    "ny": 4
+  },
+  "output": {
+    "outfil": "json_latlon_terrel.dat",
+    "lstfil": "json_latlon_terrel.lst",
+    "pltfil": "json_latlon_qaterr.grd",
+    "savefil": "json_latlon_terrel.sav"
+  },
+  "terrain_files": []
+}

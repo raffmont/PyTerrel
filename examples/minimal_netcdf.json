@@ -1,0 +1,30 @@
+{
+  "description": "Minimal PyTerrel JSON configuration with optional NetCDF CF output enabled.",
+  "values": {
+    "ntdf": 0,
+    "lcfiles": true,
+    "lxy": false,
+    "terdef": 0.0
+  },
+  "projection": {
+    "pmap": "UTM",
+    "iutmzn": 33,
+    "utmhem": "N",
+    "datum": "WGS-84"
+  },
+  "grid": {
+    "xorigkm": 400.0,
+    "yorigkm": 4500.0,
+    "dgridkm": 1.0,
+    "nx": 5,
+    "ny": 4
+  },
+  "output": {
+    "outfil": "json_nc_terrel.dat",
+    "lstfil": "json_nc_terrel.lst",
+    "pltfil": "json_nc_qaterr.grd",
+    "savefil": "json_nc_terrel.sav",
+    "netcdf": "json_nc_terrel.nc"
+  },
+  "terrain_files": []
+}

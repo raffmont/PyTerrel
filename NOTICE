@@ -1,0 +1,3 @@
+PyTerrel clean-room notice
+
+This source package contains newly written Python code, documentation, tests, and synthetic examples. It does not include historical TERREL source code or bundled legacy terrain datasets. Compatibility is provided through independently implemented parsers and writers for user-facing configuration and data formats.

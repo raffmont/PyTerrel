@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyterrel"
+version = "0.4.0"
+description = "Clean-room Python 3 terrain elevation preprocessor with TERREL-style compatibility"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Raffaele Montella / contributors"}]
+keywords = ["terrain", "CALPUFF", "SRTM", "NetCDF", "CF", "DEM"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Topic :: Scientific/Engineering :: GIS"
+]
+dependencies = [
+  "numpy>=1.23",
+  "pyproj>=3.5",
+]
+
+[project.optional-dependencies]
+netcdf = ["xarray>=2023.1", "netCDF4>=1.6"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+pyterrel = "pyterrel.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pyterrel*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

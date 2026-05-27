@@ -1,0 +1,25 @@
+INPUT GROUP: 0 -- Input and Output Files
+! NTDF = 0 !
+! OUTFIL = terrel.dat !
+! LSTFIL = terrel.lst !
+! PLTFIL = qaterr.grd !
+! SAVEFIL = terrel.sav !
+! LCFILES = T !
+!END!
+
+INPUT GROUP: 1 -- Processing Options
+! LXY = F !
+! TERDEF = 0.0 !
+!END!
+
+INPUT GROUP: 2 -- Map Projection and Grid Information for Output
+! PMAP = UTM !
+! IUTMZN = 33 !
+! UTMHEM = N !
+! DATUM = WGS-84 !
+! XORIGKM = 400.0 !
+! YORIGKM = 4500.0 !
+! DGRIDKM = 1.0 !
+! NX = 5 !
+! NY = 4 !
+!END!
